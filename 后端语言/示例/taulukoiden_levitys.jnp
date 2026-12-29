@@ -1,0 +1,18 @@
+# Levitä sisäkkäiset taulukot yhdeksi rivivirraksi.
+anna tilaukset = {
+  "regions": [
+    {"name": "north", "lines": [{"sku": "A-1", "qty": 2}, {"sku": "B-2", "qty": 5}]},
+    {"name": "south", "lines": [{"sku": "C-3", "qty": 4}]}
+  ]
+}
+
+anna rivit = tilaukset.regions[*].lines[*]
+anna tuotteet = rivit.sku
+anna yksiköt = summa(rivit.qty)
+
+näytä {
+  "skus": tuotteet,
+  "line_count": pituus(rivit),
+  "units": yksiköt,
+  "large": rivit missä qty >= 4 valitse { sku: sku, qty: qty }
+}

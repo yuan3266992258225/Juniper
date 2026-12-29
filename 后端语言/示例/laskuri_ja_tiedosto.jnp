@@ -1,0 +1,44 @@
+# Funktiot, silmukka ja tiedoston luku samassa ohjelmassa.
+funktio kertoma(n) {
+  jos n <= 1 {
+    palauta 1
+  }
+  palauta n * kertoma(n - 1)
+}
+
+funktio fib(n) {
+  jos n < 2 { palauta n }
+  palauta fib(n - 1) + fib(n - 2)
+}
+
+funktio luokittele(pisteet) {
+  jos pisteet >= 90 {
+    palauta "kulta"
+  } muuten jos pisteet >= 70 {
+    palauta "hopea"
+  } muuten {
+    palauta "pronssi"
+  }
+}
+
+anna summa = 0
+anna i = 1
+kun i <= 6 {
+  aseta summa = summa + i
+  aseta i = i + 1
+}
+
+anna teksti = lue_tiedosto("tiedot.json")
+anna tiedot = jäsennä(teksti)
+anna nimet = tiedot.jäsenet kartta nimi
+anna pisteet = tiedot.jäsenet kartta pisteet
+
+näytä {
+  "kertoma_6": kertoma(6),
+  "fib_10": fib(10),
+  "summa_1_6": summa,
+  "kierroksia": i - 1,
+  "luokat": pisteet kartta luokittele(se),
+  "nimet": nimet,
+  "jäseniä": pituus(nimet)
+}

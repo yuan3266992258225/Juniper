@@ -1,0 +1,107 @@
+# Juniper Grove 的图形浏览器界面。由 Oksa 求值成场景节点，再由 C 浏览器逐像素绘制。
+# kudos 定义一块 1020×700 像素画布；leveys / korkeus 是运行时画布尺寸绑定，
+# 各 säie 层的像素矩形由下面的 anna 算术按实际窗口尺寸计算。
+kudos "koe" 1020 × 700 [
+  tausta = #0d1418
+  väri = #e8e4d5
+] {
+  värit {
+    työpöytä = #0d1418
+    hiili = #17262b
+    hiiliPehmeä = #20343a
+    muste = #1c2a2f
+    hillitty = #91a3a4
+    kerma = #efe9d8
+    kermaPehmeä = #f9f4e5
+    paperi = #fffaf0
+    salvia = #5d908b
+    salviaTumma = #2f6668
+    salviaKalpea = #d3e8e1
+    viiva = #c4d2cc
+    marja = #a24a64
+    marjaVaalea = #e5a0a8
+    konsoliMuste = #d5e9d9
+    konsoliPehmeä = #a5bfa9
+    konsoliViiva = #38564e
+  }
+
+  # 面板几何：页面四周留 18px；左栏占内容宽度的 52%，右栏分三块。
+  anna reunus = 18
+  anna rako = 12
+  anna ylä = 116
+  anna syöte_y = korkeus - 78
+  anna käytettävä = syöte_y - 20 - ylä
+  anna vasen_leveys = (leveys - 36 - rako) * 0.52
+  anna oikea_x = reunus + vasen_leveys + rako
+  anna oikea_leveys = leveys - oikea_x - reunus
+  anna tuloste_korkeus = käytettävä * 0.31
+  anna esimerkit_y = ylä + tuloste_korkeus + rako
+  anna esimerkit_korkeus = käytettävä * 0.225
+  anna ohje_y = esimerkit_y + esimerkit_korkeus + rako
+  anna ohje_korkeus = ylä + käytettävä - ohje_y
+  anna osoite_leveys = 340
+  anna osoite_x = leveys - 18 - osoite_leveys
+  anna alarivi_y = korkeus - 26
+
+  # 品牌区和地址栏
+  säie pinta (18, 14, 36, 36) [
+    tausta = @salviaTumma
+    pyöristys = 18
+  ]
+  säie teksti (27, 22, 24, 20) [
+    teksti = "❧"
+    koko = 15
+    väri = @paperi
+    lihavoitu = tosi
+  ]
+  säie teksti (64, 15, 300, 22) [
+    teksti = "Juniper Grove · koe"
+    koko = 17
+    väri = @kerma
+    lihavoitu = tosi
+  ]
+  säie teksti (64, 37, 340, 14) [
+    teksti = "JSON-työpaja · kokeilu"
+    koko = 11.5
+    väri = @hillitty
+  ]
+  säie pinta (osoite_x, 20, osoite_leveys, 26) [
+    tausta = @hiili
+    reunaväri = @konsoliViiva
+    pyöristys = 13
+  ]
+  säie teksti (osoite_x + 14, 25, 300, 16) [
+    teksti = "juniper://lehto/hakemisto.jnp"
+    koko = 11.5
+    väri = @konsoliMuste
+  ]
+  säie teksti (osoite_x - 280, 26, 260, 14) [
+    teksti = "C11 · std · ei ulkoisia paketteja"
+    koko = 10.5
+    väri = @hillitty
+    tasaus = oikea
+  ]
+
+  # 工具栏按钮由 palkki 的画法绘制；竖线分隔按钮文案。
+  säie palkki (reunus, 70, leveys - 36, 30) [
+    teksti = "suorita|esimerkki|tyhjennä|apua|muokkaa|lopeta"
+  ]
+  säie tilasto (leveys - 300, 79, 280, 14) [
+    tasaus = oikea
+  ]
+
+  # 四个动态面板：内容来自 Juniper 的 State，样式来自 Oksa 的调色板。
+  säie koodi (reunus, ylä, vasen_leveys, käytettävä) []
+  säie tuloste (oikea_x, ylä, oikea_leveys, tuloste_korkeus) []
+  säie esimerkit (oikea_x, esimerkit_y, oikea_leveys, esimerkit_korkeus) []
+  säie ohjeet (oikea_x, ohje_y, oikea_leveys, ohje_korkeus) []
+
+  # 命令输入行与底部状态栏
+  säie komento (18, syöte_y, leveys - 36, 34) [
+    teksti = "juniper>"
+  ]
+  säie tila (0, alarivi_y, leveys, 26) [
+    teksti = "❧ Grove 2.2 · C"
+    vihje = "kirjoita komento · apua"
+  ]
+}

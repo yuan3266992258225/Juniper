@@ -1,0 +1,16 @@
+# Suodata kokoelma ja projisoi muutama kenttä.
+anna data = {
+  "users": [
+    {"name": "Ada", "age": 36, "tags": ["math", "code"]},
+    {"name": "Bob", "age": 19, "tags": ["art"]},
+    {"name": "Cara", "age": 27, "tags": ["code", "design"]}
+  ]
+}
+
+anna aikuiset = data.users[*] missä age >= 21 valitse {
+  name: name,
+  age: age,
+  first_tag: tags[0]
+}
+
+näytä aikuiset

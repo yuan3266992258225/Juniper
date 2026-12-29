@@ -1,0 +1,23 @@
+# Koosta sisäkkäistä JSONia: missä, kartta ja sisäänrakennetut funktiot.
+anna data = {
+  "users": [
+    {"name": "Ada", "age": 36, "tags": ["math", "code"]},
+    {"name": "Bob", "age": 19, "tags": ["art"]},
+    {"name": "Cara", "age": 27, "tags": ["code", "design"]}
+  ]
+}
+
+anna aikuiset = data.users[*] missä age >= 21
+anna iät = aikuiset kartta age
+anna tagit = aikuiset[*].tags[*]
+
+anna yhteenveto = {
+  "adults": pituus(aikuiset),
+  "ages": iät,
+  "total_age": summa(iät),
+  "average_age": keskiarvo(iät),
+  "tag_total": pituus(tagit),
+  "oldest": suurin(iät)
+}
+
+näytä yhteenveto

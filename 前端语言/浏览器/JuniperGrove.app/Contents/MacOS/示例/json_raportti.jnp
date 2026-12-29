@@ -1,0 +1,17 @@
+# Jäsennä upotettu JSON-teksti ja rakenna pieni raportti.
+anna raaka = "{\"team\": \"grove\", \"scores\": [12, 19, 7], \"lead\": \"Ada\"}"
+anna jäsennetty = jäsennä(raaka)
+
+anna paras = suurin(jäsennetty.scores)
+anna yhteensä = summa(jäsennetty.scores)
+
+tulosta jäsennetty.lead
+
+näytä {
+  "team": jäsennetty.team,
+  "score_count": pituus(jäsennetty.scores),
+  "best": paras,
+  "average": yhteensä / pituus(jäsennetty.scores),
+  "grade": jos paras >= 15 niin "green" muuten "amber",
+  "has_ada": sisältää(jäsennetty.lead, "Ada")
+}

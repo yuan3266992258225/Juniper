@@ -1,0 +1,15 @@
+# ÄÖÅ-kirjaimet toimivat sekä avaimissa että identifikaattoreissa.
+anna ääkköset = {
+  "nimet": ["Aino", "Eino", "Ölli"],
+  "luvut": [3, 5, 8]
+}
+
+anna yhteensä = summa(ääkköset.luvut)
+anna suurin_luku = suurin(ääkköset.luvut)
+
+näytä {
+  "nimet": ääkköset.nimet,
+  "yhteensä": yhteensä,
+  "suurin": suurin_luku,
+  "on_aino": sisältää(ääkköset.nimet, "Aino")
+}
